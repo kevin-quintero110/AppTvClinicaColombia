@@ -71,12 +71,14 @@ import olasImg from '../img/olasClinica.png';
       // Cargar video por defecto si no existe uno guardado
       function loadDefaultVideo() {
         const state = getVideoState();
-        if (!state.videoId && !state.playlistId) {
+        // El video por defecto anterior se reemplaza aunque ya esté guardado
+        const esDefaultAnterior = state.videoId === "zdYgXWzac-M" && !state.playlistId;
+        if (esDefaultAnterior || (!state.videoId && !state.playlistId)) {
           // Video de YouTube por defecto
           const defaultState = {
-            videoId: "zdYgXWzac-M",
+            videoId: "wF6so39eGrs",
             playlistId: null,
-            imageSrc: null,
+            imageSrc: state.imageSrc || null,
             type: "video"
           };
           localStorage.setItem('videoState', JSON.stringify(defaultState));
